@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蛋仔资质分析器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-8">
+    <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-6">
+        <h1 class="text-2xl font-bold mb-6 text-center text-blue-600">蛋仔资质图片分析</h1>
+        
+        <div class="mb-8">
+            <div id="drop-zone" class="border-2 border-dashed border-gray-300 rounded-lg p-12 text-center hover:bg-gray-50 transition-colors cursor-pointer">
+                <p class="text-gray-500 mb-2">点击或拖拽上传图片</p>
+                <input type="file" id="file-input" class="hidden" accept="image/*">
+            </div>
+        </div>
+
+        <div id="loading" class="hidden text-center py-4">
+            <p class="text-blue-500">正在分析中...</p>
+        </div>
+
+        <div id="result" class="hidden">
+            <h2 class="text-xl font-semibold mb-4">分析结果</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <img id="preview-image" class="w-full rounded-lg shadow-sm" src="" alt="Uploaded Image">
+                </div>
+                <div>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-medium text-blue-600">生命 (Life)</span>
+                            <span id="score-life" class="font-bold">--</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-medium text-purple-600">物攻 (Phys Atk)</span>
+                            <span id="score-phys-atk" class="font-bold">--</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-medium text-yellow-600">法攻 (Mag Atk)</span>
+                            <span id="score-mag-atk" class="font-bold">--</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-medium text-blue-600">法防 (Mag Def)</span>
+                            <span id="score-mag-def" class="font-bold">--</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-medium text-purple-600">物防 (Phys Def)</span>
+                            <span id="score-phys-def" class="font-bold">--</span>
+                        </div>
+                        <div class="border-t border-gray-300 my-4"></div>
+                        <div class="flex justify-between items-center text-xl">
+                            <span class="font-bold">总分 (Total Score)</span>
+                            <span id="total-score" class="font-bold text-green-600">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>
